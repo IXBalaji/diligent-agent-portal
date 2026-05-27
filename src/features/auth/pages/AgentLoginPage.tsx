@@ -1,21 +1,13 @@
 import { useState } from 'react'
 import { PageBanner } from '../../../shared/components/layout/PageBanner'
-import { Button } from '../../../shared/components/ui/Button'
-import { Input } from '../../../shared/components/ui/Input'
-
-type FormMode = 'login' | 'forgotPassword' | 'forgotUsername'
 
 export function AgentLoginPage() {
-  const [mode, setMode] = useState<FormMode>('login')
-  const [isLoading, setIsLoading] = useState(false)
-  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
-
-  // Login form state
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-
-  // Forgot password/username form state
-  const [email, setEmail] = useState('')
+  const [forgotPasswordEmail, setForgotPasswordEmail] = useState('')
+  const [forgotUsernameEmail, setForgotUsernameEmail] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null)
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -35,7 +27,6 @@ export function AgentLoginPage() {
       }
 
       const data = await response.json()
-      // Store token and redirect to agent portal
       localStorage.setItem('accessToken', data.accessToken)
       localStorage.setItem('refreshToken', data.refreshToken)
       window.location.href = '/portal'
@@ -55,13 +46,12 @@ export function AgentLoginPage() {
       const response = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: forgotPasswordEmail }),
       })
 
       if (!response.ok) throw new Error('Failed to send reset email')
-
       setMessage({ type: 'success', text: 'Password reset instructions have been sent to your email.' })
-      setEmail('')
+      setForgotPasswordEmail('')
     } catch {
       setMessage({ type: 'error', text: 'Unable to process your request. Please try again.' })
     } finally {
@@ -78,13 +68,12 @@ export function AgentLoginPage() {
       const response = await fetch('/api/auth/forgot-username', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email: forgotUsernameEmail }),
       })
 
       if (!response.ok) throw new Error('Failed to send username')
-
       setMessage({ type: 'success', text: 'Your username has been sent to your email address.' })
-      setEmail('')
+      setForgotUsernameEmail('')
     } catch {
       setMessage({ type: 'error', text: 'Unable to process your request. Please try again.' })
     } finally {
@@ -97,174 +86,128 @@ export function AgentLoginPage() {
       <PageBanner fallbackSrc="/images/banners/banner_letting_agents2.jpg" />
 
       <div className="mx-auto max-w-[960px] px-4 py-8 md:px-6 md:py-12">
-        <h1 className="mb-2 text-2xl font-bold text-primary-dark md:text-3xl">Agent Portal</h1>
-        <p className="mb-8 text-text-secondary">
+        {/* Page heading and description */}
+        <h2 className="mb-4">Agent Portal</h2>
+        <p className="mb-4">
           The Agent Portal has been designed exclusively for our agents and includes: free online
-          searches, 24/7 tenancy updates, bespoke forms, the ability to send & receive secure online
+          searches, 24/7 tenancy updates, bespoke forms, the ability to send &amp; receive secure online
           application forms, download reports and more!
         </p>
 
-        {/* How-to Videos Section */}
-        <div className="mb-8 rounded-lg border border-border bg-footer-bg p-6">
-          <p className="mb-4 text-sm text-text-secondary">
-            We have compiled a series of "how to" videos for use with the Agent Portal service:
-          </p>
-          <ul className="space-y-2 text-sm">
-            <li>
-              <a href="https://www.youtube.com/watch?v=IP75OGOM6iA" target="_blank" rel="noopener noreferrer" className="text-primary-dark hover:text-accent">
-                Creating a new property enquiry and sending a full reference application link
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/watch?v=W5xDnp67Uyc" target="_blank" rel="noopener noreferrer" className="text-primary-dark hover:text-accent">
-                Adding a further tenant or guarantor to an existing property enquiry
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/watch?v=KAgs99WJWik" target="_blank" rel="noopener noreferrer" className="text-primary-dark hover:text-accent">
-                Re-issuing an application form link
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/watch?v=fHl4vIokfDs" target="_blank" rel="noopener noreferrer" className="text-primary-dark hover:text-accent">
-                Tracking the progress of pending applications
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/watch?v=nULlObVgqhA" target="_blank" rel="noopener noreferrer" className="text-primary-dark hover:text-accent">
-                Submitting applications to Diligent
-              </a>
-            </li>
-            <li>
-              <a href="https://www.youtube.com/watch?v=BXxoKOLvgBs" target="_blank" rel="noopener noreferrer" className="text-primary-dark hover:text-accent">
-                Checking the referencing progress of submitted applications and obtaining copy reports
-              </a>
-            </li>
-          </ul>
+        <p className="mb-2">
+          We are constantly looking at ways to improve the user experience and have recently compiled
+          a series of "how to" videos for use with the Agent Portal service.
+        </p>
+        <p className="mb-4">
+          Please click on the relevant link below to play the appropriate video. After watching the
+          video, please click on the back button to return to Agent Portal screen.
+        </p>
+
+        {/* Video links - plain, no background */}
+        <div className="mb-8">
+          <a href="https://www.youtube.com/watch?v=IP75OGOM6iA" target="_blank" rel="noopener noreferrer" className="mb-1 block">
+            Creating a new property enquiry and sending a full reference application link
+          </a>
+          <a href="https://www.youtube.com/watch?v=W5xDnp67Uyc" target="_blank" rel="noopener noreferrer" className="mb-1 block">
+            Adding a further tenant or guarantor to an existing property enquiry
+          </a>
+          <a href="https://www.youtube.com/watch?v=KAgs99WJWik" target="_blank" rel="noopener noreferrer" className="mb-1 block">
+            Re-issuing an application form link
+          </a>
+          <a href="https://www.youtube.com/watch?v=fHl4vIokfDs" target="_blank" rel="noopener noreferrer" className="mb-1 block">
+            Tracking the progress of pending applications
+          </a>
+          <a href="https://www.youtube.com/watch?v=nULlObVgqhA" target="_blank" rel="noopener noreferrer" className="mb-1 block">
+            Submitting applications to Diligent
+          </a>
+          <a href="https://www.youtube.com/watch?v=BXxoKOLvgBs" target="_blank" rel="noopener noreferrer" className="mb-1 block">
+            Checking the referencing progress of submitted applications and obtaining copy reports etc.
+          </a>
         </div>
 
-        {/* Login Section */}
-        <div className="mx-auto max-w-md">
-          <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
-            <h2 className="mb-6 text-center font-heading text-xl font-bold text-primary-dark">
-              Agent Portal
-            </h2>
+        {/* Login Widget */}
+        <div className="mx-auto w-2/3">
+          <div className="widget no_image form">
+            <h3 className="widget_title">Agent Portal</h3>
+            <div className="widget_body widget_id3">
+              {message && (
+                <p className={`mb-3 text-sm ${message.type === 'success' ? 'text-green-700' : 'text-red-600'}`}>
+                  {message.text}
+                </p>
+              )}
 
-            {/* Status Message */}
-            {message && (
-              <div
-                className={`mb-4 rounded-md p-3 text-sm ${
-                  message.type === 'success'
-                    ? 'border border-green-200 bg-green-50 text-green-800'
-                    : 'border border-red-200 bg-red-50 text-red-800'
-                }`}
-                role="alert"
-              >
-                {message.text}
-              </div>
-            )}
-
-            {/* Login Form */}
-            {mode === 'login' && (
-              <form onSubmit={handleLogin} className="space-y-4">
-                <Input
-                  label="Username"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  required
-                  autoComplete="username"
-                  placeholder="Enter your username"
-                />
-                <Input
-                  label="Password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  autoComplete="current-password"
-                  placeholder="Enter your password"
-                />
-                <Button type="submit" isLoading={isLoading} className="w-full">
-                  Go
-                </Button>
-                <div className="flex justify-between pt-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => { setMode('forgotPassword'); setMessage(null) }}
-                    className="text-primary-dark hover:text-accent"
-                  >
-                    Forgotten your Password?
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => { setMode('forgotUsername'); setMessage(null) }}
-                    className="text-primary-dark hover:text-accent"
-                  >
-                    Forgotten your Username?
-                  </button>
+              {/* Login form */}
+              <form onSubmit={handleLogin}>
+                <div className="mb-1 flex items-center">
+                  <label htmlFor="login_username" className="inline w-1/4 shrink-0">Username</label>
+                  <div className="w-3/4">
+                    <input
+                      type="text"
+                      id="login_username"
+                      value={username}
+                      onChange={(e) => setUsername(e.target.value)}
+                      placeholder="Insert Your Username"
+                      required
+                    />
+                  </div>
+                </div>
+                <div className="mb-1 flex items-center" style={{ fontSize: '12px' }}>
+                  <label htmlFor="login_password" className="inline w-1/4 shrink-0">Password</label>
+                  <div className="flex w-3/4">
+                    <input
+                      type="password"
+                      id="login_password"
+                      className="flex-1"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Insert Your Password"
+                      required
+                    />
+                    <button type="submit" className="go-btn shrink-0" disabled={isLoading} aria-label="Login">&gt;</button>
+                  </div>
                 </div>
               </form>
-            )}
 
-            {/* Forgot Password Form */}
-            {mode === 'forgotPassword' && (
-              <form onSubmit={handleForgotPassword} className="space-y-4">
-                <p className="text-sm text-text-secondary">
-                  Enter your email address and we'll send you password reset instructions.
-                </p>
-                <Input
-                  label="Email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  placeholder="Enter your email address"
-                />
-                <Button type="submit" isLoading={isLoading} className="w-full">
-                  Go
-                </Button>
-                <button
-                  type="button"
-                  onClick={() => { setMode('login'); setMessage(null) }}
-                  className="block w-full pt-2 text-center text-xs text-primary-dark hover:text-accent"
-                >
-                  Back to login
-                </button>
-              </form>
-            )}
+              {/* Separator */}
+              <hr className="my-3" />
 
-            {/* Forgot Username Form */}
-            {mode === 'forgotUsername' && (
-              <form onSubmit={handleForgotUsername} className="space-y-4">
-                <p className="text-sm text-text-secondary">
-                  Enter your email address and we'll send you your username.
-                </p>
-                <Input
-                  label="Email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  placeholder="Enter your email address"
-                />
-                <Button type="submit" isLoading={isLoading} className="w-full">
-                  Go
-                </Button>
-                <button
-                  type="button"
-                  onClick={() => { setMode('login'); setMessage(null) }}
-                  className="block w-full pt-2 text-center text-xs text-primary-dark hover:text-accent"
-                >
-                  Back to login
-                </button>
+              {/* Forgot Password */}
+              <form onSubmit={handleForgotPassword} className="mb-1 flex items-center">
+                <label className="inline w-[42%] shrink-0">Forgotten your Password?</label>
+                <label className="inline w-[17%] shrink-0">Email</label>
+                <div className="flex w-[33%]">
+                  <input
+                    type="text"
+                    className="flex-1"
+                    value={forgotPasswordEmail}
+                    onChange={(e) => setForgotPasswordEmail(e.target.value)}
+                    placeholder="Insert Your Email"
+                    required
+                  />
+                  <button type="submit" className="go-btn shrink-0" disabled={isLoading} aria-label="Reset password">&gt;</button>
+                </div>
               </form>
-            )}
+
+              {/* Forgot Username */}
+              <form onSubmit={handleForgotUsername} className="mb-3 flex items-center">
+                <label className="inline w-[42%] shrink-0">Forgotten your Username?</label>
+                <label className="inline w-[17%] shrink-0">Email</label>
+                <div className="flex w-[33%]">
+                  <input
+                    type="text"
+                    className="flex-1"
+                    value={forgotUsernameEmail}
+                    onChange={(e) => setForgotUsernameEmail(e.target.value)}
+                    placeholder="Insert Your Email"
+                    required
+                  />
+                  <button type="submit" className="go-btn shrink-0" disabled={isLoading} aria-label="Retrieve username">&gt;</button>
+                </div>
+              </form>
+
+              <p><small>If you have access to the agent functionality please enter your Username &amp; Password.</small></p>
+            </div>
           </div>
-
-          {/* Additional Info */}
-          <p className="mt-4 text-center text-xs text-text-light">
-            If you have access to the agent functionality please enter your Username & Password.
-          </p>
         </div>
       </div>
     </article>
