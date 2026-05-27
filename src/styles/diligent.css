@@ -393,6 +393,63 @@ ul.ticks li {
   margin: 0;
 }
 
+.widget.form .widget_body form label {
+  color: #4d4d4d;
+  font-size: 0.875rem;
+  cursor: pointer;
+  display: block;
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.widget.form .widget_body form input[type="text"],
+.widget.form .widget_body form input[type="email"],
+.widget.form .widget_body form input[type="tel"],
+.widget.form .widget_body form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #cccccc;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  font-size: 0.875rem;
+  margin: 0;
+  background-color: white;
+  color: rgba(0, 0, 0, 0.75);
+  box-sizing: border-box;
+}
+
+.widget.form .widget_body form input[type="text"]:focus,
+.widget.form .widget_body form input[type="email"]:focus,
+.widget.form .widget_body form input[type="tel"]:focus,
+.widget.form .widget_body form textarea:focus {
+  border-color: #999999;
+  outline: none;
+}
+
+.widget.form .widget_body form .submitBTN {
+  background-color: #5da423;
+  border-color: #4a831c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 0.625rem 1.25rem;
+  font-size: 14px;
+  font-family: swiss_721_lightregular;
+  font-weight: normal;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  line-height: normal;
+}
+
+.widget.form .widget_body form .submitBTN:hover {
+  background-color: #4a831c;
+}
+
+.widget.form .widget_body form .submitBTN:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .widget.form.form_small {
   border-radius: 12px;
 }
