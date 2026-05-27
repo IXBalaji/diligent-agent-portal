@@ -1,0 +1,658 @@
+/*
+ * Diligent V1 Styles - Ported from DiligentTheme
+ * Original fonts and design system preserved
+ * Vendor prefixes and IE hacks removed (modern browsers only)
+ */
+
+/* ===== Custom Fonts ===== */
+@font-face {
+  font-family: 'elegant_garamondbold';
+  src: url('/fonts/elegant-garamond-bold-webfont.eot');
+  src: url('/fonts/elegant-garamond-bold-webfont.eot?#iefix') format('embedded-opentype'),
+       url('/fonts/elegant-garamond-bold-webfont.woff') format('woff'),
+       url('/fonts/elegant-garamond-bold-webfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'swiss_721_lightregular';
+  src: url('/fonts/swiss721bt-light-webfont.eot');
+  src: url('/fonts/swiss721bt-light-webfont.eot?#iefix') format('embedded-opentype'),
+       url('/fonts/swiss721bt-light-webfont.woff') format('woff'),
+       url('/fonts/swiss721bt-light-webfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== Base Typography ===== */
+body {
+  background: #ffffff url('/images/background.jpg') no-repeat center 150px;
+  font-family: swiss_721_lightregular, Helvetica, Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #222222;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: elegant_garamondbold, "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.4;
+  margin-top: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Heading sizes from Foundation 5 (used by v1) */
+h1 { font-size: 2.125rem; }
+h2 { font-size: 1.6875rem; }
+h3 { font-size: 1.375rem; }
+h4 { font-size: 1.125rem; }
+h5 { font-size: 1.125rem; }
+h6 { font-size: 1rem; }
+
+@media (min-width: 40.063em) {
+  h1 { font-size: 2.75rem; }
+  h2 { font-size: 2.3125rem; }
+  h3 { font-size: 1.6875rem; }
+  h4 { font-size: 1.4375rem; }
+}
+
+small {
+  font-size: 80%;
+}
+
+p, li {
+  font-size: 0.875rem;
+}
+
+a {
+  color: #663399;
+  text-decoration: underline;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+button,
+.button {
+  background-color: #855cad;
+}
+
+/* ===== Shadow Container ===== */
+.shadow_sides {
+  background-color: #ffffff;
+  box-shadow: 0px 0px 12px #999999;
+}
+
+/* ===== Header ===== */
+.header_wrapper {
+  width: 100%;
+  background-color: #ffffff;
+}
+
+#main_header {
+  padding-top: 1rem;
+}
+
+.social_links ul {
+  margin-top: 2rem;
+}
+
+/* ===== Navigation ===== */
+#main_nav {
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(to right, #000000 0%, #4d4d4d 100%);
+}
+
+#main_nav li {
+  margin: 0;
+  border-right: 1px solid #eeeeee;
+  font-size: 0.875rem;
+  padding: 2px;
+}
+
+#main_nav li:last-child {
+  border-right: 0;
+}
+
+#main_nav li a {
+  display: block;
+  padding: 6px 11px;
+  line-height: 15px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+#main_nav li.current a {
+  color: #ffffff;
+}
+
+#main_nav li a:hover {
+  color: #6A318E;
+}
+
+#main_nav li.current {
+  background: #E61676;
+}
+
+#main_nav ul {
+  float: left;
+  position: relative;
+  left: -15px;
+}
+
+#main_nav li:first-child {
+  border-radius: 10px 0 0;
+}
+
+/* ===== Inline List ===== */
+.list_inline {
+  font-size: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list_inline > li {
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+/* ===== Ticks List ===== */
+ul.ticks {
+  margin-left: 0;
+  list-style: none;
+}
+
+ul.ticks li {
+  padding-left: 1.1rem;
+  background: url('/images/icons/tick.png') no-repeat left center;
+}
+
+/* ===== Footer ===== */
+.footer_wrapper {
+  width: 100%;
+  background-color: #cccccc;
+}
+
+.footer_links ul {
+  margin: 1rem 0;
+}
+
+.footer_links li {
+  font-size: 0.6875rem;
+  margin-right: 1rem;
+}
+
+.footer_links a {
+  color: #222222;
+  text-decoration: underline;
+}
+
+.footer_links a:hover {
+  text-decoration: none;
+}
+
+.copyright_slug {
+  margin: 1rem 0;
+  font-size: 0.6875rem;
+}
+
+#deligent_info {
+  padding-bottom: 20px;
+  text-align: justify;
+}
+
+#deligent_info small {
+  font-size: 80%;
+  line-height: 1;
+}
+
+/* ===== Page Content ===== */
+#main-content {
+  min-height: 500px;
+}
+
+#article_content,
+#sidebar {
+  padding-top: 20px;
+}
+
+.border-right {
+  border-right: 1px solid #000000;
+  height: 100%;
+}
+
+#article_content p,
+#article_content {
+  line-height: 1.8;
+}
+
+#article_content .title {
+  margin-top: 0;
+}
+
+.contact_info {
+  font-weight: bold;
+  font-size: 1.25rem;
+  margin: 30px 0;
+}
+
+.contact_info a {
+  color: #000000;
+  text-decoration: none;
+}
+
+/* ===== Homepage Widgets ===== */
+.homepage_widgets {
+  padding-top: 20px;
+}
+
+.hp_banner,
+.hp_banner li,
+.hp_banner a {
+  display: block;
+  height: auto;
+  overflow: hidden;
+}
+
+/* ===== Widget ===== */
+.widget {
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0px 0px 8px #999999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.widget .widget_title {
+  color: #ffffff;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(to right, #000000 0%, #4d4d4d 100%);
+}
+
+.widget .widget_title .widget_icon {
+  float: left;
+  margin-right: 0.5rem;
+}
+
+.widget .widget_body {
+  min-height: 12rem;
+  padding: 0.75rem 1rem;
+  padding-right: 12rem;
+  background-color: #d7d5d1;
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: auto 110%;
+  flex: 1;
+}
+
+.widget .widget_body p {
+  margin-bottom: 0.5rem;
+}
+
+.widget .widget_body p,
+.widget .widget_body li {
+  font-size: 0.8rem;
+}
+
+.widget .widget_footer {
+  padding: 0.75rem 1rem;
+  background-color: #000000;
+}
+
+.widget .widget_footer * {
+  color: #ffffff;
+  line-height: 1.25rem;
+}
+
+.widget .widget_footer a {
+  font-size: 0.875rem;
+}
+
+.widget .widget_footer a.diligent_link {
+  font-family: elegant_garamondbold, "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+/* Widget background images */
+.widget .widget_body.widget_id1 {
+  background-image: url('/images/widgets/widget_letting_agents.png');
+}
+
+.widget .widget_body.widget_id5 {
+  background-image: url('/images/widgets/widget_landlords_information.png');
+}
+
+.widget .widget_body.widget_id6 {
+  background-image: url('/images/widgets/widget_tenants_information.png');
+}
+
+/* Widget Bright Pink */
+.widget.bright .widget_body {
+  background-color: #cc0066;
+  color: #ffffff;
+}
+
+/* Widget No Image */
+.widget.no_image .widget_body {
+  padding-right: 1rem;
+}
+
+/* ===== Form Widget ===== */
+.widget.form {
+  border: 1px solid #666666;
+}
+
+.widget.form .widget_title {
+  background: none;
+  background-color: #663399;
+}
+
+.widget.form .widget_title_grey {
+  background-color: #455153;
+}
+
+.widget.form .widget_body {
+  min-height: 6rem;
+  background-color: #ffffff;
+}
+
+.widget.form .widget_body p,
+.widget.form .widget_body li {
+  font-size: 0.875rem;
+}
+
+.widget.form .widget_body p.link a {
+  float: right;
+  text-decoration: underline;
+  color: #6A318E;
+}
+
+.widget.form .widget_body p.link a:hover {
+  text-decoration: none;
+}
+
+.widget.form .widget_body p a.progress_btn span {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: #cc0066 url('/images/arrow_right_small_white.png') no-repeat center center;
+  float: right;
+  margin-left: 0.5rem;
+}
+
+.widget.form .widget_body form {
+  margin: 0;
+}
+
+.widget.form.form_small {
+  border-radius: 12px;
+}
+
+.widget.form.form_small .widget_title {
+  padding: 0.2rem 1rem;
+  font-size: 1rem;
+}
+
+/* ===== Sidebar ===== */
+.sidebar_widget {
+  margin: 0 0 1.6rem;
+}
+
+#sidebar_menu .title {
+  font-style: italic;
+  padding: 0 16px 16px;
+  margin: 0;
+}
+
+ul.sidebar_list {
+  list-style: none;
+  list-style-position: inside;
+  margin: 0;
+}
+
+ul.sidebar_list li {
+  border-top: 1px solid #000000;
+  padding: 10px 0;
+}
+
+ul.sidebar_list li:last-child {
+  border-bottom: 1px solid #000000;
+}
+
+ul.sidebar_list a {
+  display: block;
+  color: #000000;
+  padding: 4px 16px;
+  text-decoration: none;
+  width: 100%;
+}
+
+ul.sidebar_list a.current,
+ul.sidebar_list a:hover,
+ul.sidebar_list a:focus {
+  color: #5B2A7A;
+  background-color: #f5f5f5;
+}
+
+/* ===== Accordion ===== */
+.accordion {
+  border-radius: 8px;
+  border: 1px solid #c1c1c1;
+  overflow: hidden;
+}
+
+.accordion dd > a {
+  background-color: #663399;
+  color: #ffffff;
+  border-bottom: 1px solid #333333;
+}
+
+.accordion dd:last-child > a {
+  border-bottom: 0;
+}
+
+.accordion dd.active > a {
+  background-color: rgba(102, 51, 153, 0.7);
+}
+
+.accordion dd > a:hover {
+  background-color: #cc0066;
+}
+
+.accordion dd > .content.active {
+  background-color: #ffffff;
+}
+
+/* ===== Purple Title Header ===== */
+.purple_title_header {
+  font-family: elegant_garamondbold, "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-size: 22px;
+  color: #ffffff;
+  background-color: #663399;
+  padding: 14px 20px;
+  margin: 20px 0 10px;
+}
+
+/* ===== Forms ===== */
+label.inline {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+input[type="datetime"],
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+input[type="tel"],
+input[type="time"],
+input[type="url"],
+textarea {
+  height: 1.6875rem;
+  margin-bottom: 0.25rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #666666;
+  color: rgba(0, 0, 0, 1);
+}
+
+select {
+  height: 28px;
+  margin-bottom: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid #666666;
+}
+
+/* ===== Tables ===== */
+table {
+  width: 100%;
+  background: #e2e2e2;
+}
+
+table thead {
+  background: #643791;
+}
+
+table thead tr th {
+  color: #ffffff;
+}
+
+/* ===== Insight/Agent Portal Buttons ===== */
+.insight-home-button {
+  display: block;
+  margin-bottom: 1.5rem;
+  padding: 1.3125rem;
+  background-color: #663399;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: elegant_garamondbold, "Palatino Linotype", Palatino, "Times New Roman", serif;
+  font-weight: normal;
+  font-size: 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0px 0px 8px #999999;
+}
+
+.insight-home-button.alert {
+  background-color: #950000;
+}
+
+.insight-home-button.black {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+.insight-home-button:hover {
+  color: #eeeeee;
+  box-shadow: 0px 0px 8px #000000;
+}
+
+.insight-home-button > img {
+  margin-bottom: 1.5rem;
+}
+
+.insight-home-button > span {
+  min-height: 3.5rem;
+  display: block;
+}
+
+/* ===== Utility Classes ===== */
+.go-btn {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: #cc0066 url('/images/icons/arrowright.png') no-repeat center center;
+  float: right;
+  margin-left: 0.5rem;
+}
+
+.colorPink {
+  background-color: #E61676 !important;
+}
+
+/* ===== Mobile Navigation ===== */
+@media only screen and (max-width: 64em) {
+  #main_nav {
+    display: none;
+    background: none;
+    margin-bottom: 10px;
+  }
+
+  #main_nav ul {
+    float: none;
+    left: 0;
+  }
+
+  #main_nav .list_inline li {
+    display: block;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid #ffffff;
+    font-size: 1rem;
+    text-align: left;
+    background: linear-gradient(to right, #000000 0%, #4d4d4d 100%);
+    border-radius: 10px;
+  }
+
+  #main_nav li.current a {
+    color: #ffffff;
+  }
+
+  #main_nav .list_inline li.current {
+    background: #E61676;
+  }
+
+  #main_nav li:first-child {
+    left: 0 !important;
+  }
+
+  #main_nav .list_inline li a {
+    padding: 0.75rem 1rem;
+  }
+}
+
+@media only screen and (max-width: 40em) {
+  #main_header div:first-child img {
+    display: block;
+    margin: 0 auto;
+  }
+
+  #main_header div:last-child ul {
+    display: block;
+    margin: 0 auto 1rem;
+    text-align: center;
+  }
+
+  .widget {
+    margin-bottom: 1.5rem;
+  }
+
+  .widget.image .widget_body {
+    padding-right: 1rem !important;
+    background-position: right bottom !important;
+    background-size: 92% auto !important;
+    min-height: 24rem !important;
+  }
+
+  .footer_links ul {
+    text-align: center;
+  }
+
+  .copyright_slug {
+    margin: 1rem 0;
+    font-size: 0.6875rem;
+    text-align: center;
+  }
+}
