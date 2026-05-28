@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
 import { PublicLayout } from '../shared/components/layout/PublicLayout'
+import { InsightLayout } from '../shared/components/layout/InsightLayout'
 
 // Public feature pages
 import { HomePage } from '../features/public/pages/HomePage'
@@ -22,6 +23,9 @@ import { AgentRegistrationPage } from '../features/auth/pages/AgentRegistrationP
 
 // Application tracker feature
 import { ApplicationTrackerPage } from '../features/application-tracker/pages/ApplicationTrackerPage'
+
+// Insight feature pages
+import { InsightHomePage } from '../features/insight/pages/InsightHomePage'
 
 export function AppRoutes() {
   return (
@@ -50,6 +54,11 @@ export function AppRoutes() {
 
         {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />
+      </Route>
+
+      {/* Insight (authenticated) pages */}
+      <Route element={<InsightLayout />}>
+        <Route path="insight-home" element={<InsightHomePage />} />
       </Route>
     </Routes>
   )
