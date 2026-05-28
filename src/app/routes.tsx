@@ -26,6 +26,22 @@ import { ApplicationTrackerPage } from '../features/application-tracker/pages/Ap
 
 // Insight feature pages
 import { InsightHomePage } from '../features/insight/pages/InsightHomePage'
+import { ApplicationsAwaitingPage } from '../features/applications-awaiting/pages/ApplicationsAwaitingPage'
+import { IDValidationPage } from '../features/id-validation/pages/IDValidationPage'
+
+// Property search feature
+import { PropertySearchPage } from '../features/property-search/pages/PropertySearchPage'
+
+// Property enquiry feature
+import { NewPropertyEnquiryPage } from '../features/property-enquiry/pages/NewPropertyEnquiryPage'
+import { AddApplicantPage } from '../features/property-enquiry/pages/AddApplicantPage'
+
+// Basic check feature
+import { FreeBasicCheckPage } from '../features/basic-check/pages/FreeBasicCheckPage'
+
+// Documents feature
+import { AddDocumentationPage } from '../features/documents/pages/AddDocumentationPage'
+import { DocumentLibraryPage } from '../features/documents/pages/DocumentLibraryPage'
 
 export function AppRoutes() {
   return (
@@ -59,6 +75,14 @@ export function AppRoutes() {
       {/* Insight (authenticated) pages */}
       <Route element={<InsightLayout />}>
         <Route path="insight-home" element={<InsightHomePage />} />
+        <Route path="insight-property-search" element={<PropertySearchPage />} />
+        <Route path="insight-new-property-enquiry" element={<NewPropertyEnquiryPage />} />
+        <Route path="add-applicant-property-enquiry" element={<AddApplicantPage />} />
+        <Route path="insight-application-awaiting-submission" element={<ApplicationsAwaitingPage />} />
+        <Route path="insight-free-basic-check" element={<FreeBasicCheckPage />} />
+        <Route path="add-documentation-to-applicants" element={<AddDocumentationPage />} />
+        <Route path="i-d-validation" element={<IDValidationPage />} />
+        <Route path="insight-document-library-new" element={<DocumentLibraryPage />} />
       </Route>
     </Routes>
   )
